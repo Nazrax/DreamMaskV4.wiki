@@ -45,7 +45,13 @@ With the FTDI adapter attached and the battery in, run a standard serial emulato
 You can also initiate an XMODEM download to download the flash contents (no command required; just start an XMODEM download).
 
 ## Interpreting the data
-IR readings are 10-bit numbers. The data is downloaded as a binary blob. Each 256-byte "packet" has an 8-byte header followed by readings and other data.
+IR readings are 10-bit numbers. 8 times each second, each sensor is polled and the data is recorded to flash along with other data about what the mask is doing. The data is downloaded as a binary blob. Each 256-byte "packet" has an 8-byte header followed by readings and other data. 
 bytes 0-7: FF EE 0 <button presses> <hours> <minutes> <seconds> <subseconds>
-byte 8,12,etc: 
+byte 8,12,etc: <2 high bits from left reading> <LED on or off> <left sensor shows dreaming?> <right sensor shows dreaming?> <is the left button pressed?> <is the right button pressed?> <is morse sending?>
+byte 9, 13, etc: 8 low bits from left reading
+byte 10, 14, etc: Same as 8, for right
+byte 11, 15, etc: Same as 9, for right
+
+I use the scripts in the "data" folder to interpret the data. "parse_raw.pl" reads in the binary blob and dumps out a text file containing the data in a format which gnuplot can use, while plot.sh calls gnuplot with the appropriate actions.
+
 
