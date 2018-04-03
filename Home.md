@@ -50,7 +50,7 @@ These are all the components which go into the mask itself. I've listed Digikey 
 1. Etch both circuit boards using the Eagle files (NB: I made these for home etching, so they have large tolerances and don't have the extra layers for professional fabbers to do solder masks and drilling)
 2. Using the Eagle files as a guide, solder on all the components
 3. Using the air wires as a guide, connect the two boards together
-4. Create a communications adapter to map the pins from the AVR programmer and the FTDI adapter onto the pins on the board (this will vary depending on FTDI and programmer))
+4. Create a communications adapter to map the pins from the AVR programmer and the FTDI adapter onto the pins on the board (this will vary depending on FTDI and programmer; look at the [picture](https://imgur.com/XDvdWRd) to see what I'm talking about)
 5. Run "make fuses" (this only has to be done once per AVR chip)
 6. Run "make program" to build and upload the program
 7. Make a fabric mask (TODO: upload pictures of what I made)
