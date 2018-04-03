@@ -3,6 +3,11 @@ This project is my latest attempt to create a wearable mask which can alert me w
 ## Pictures
 See my album on [Imgur](https://imgur.com/a/mLlGd).
 
+## Board design considerations
+You may be asking "Why the weird 2-board design? Why all that elastic?" Ironically, over the course of my multiple builds, the hardest part wasn't getting the electronics working; rather, it was getting the mask to stay in place on my face during the night! With a more traditional design, I wouldn't get much good data before the mask slipped up onto my forehead or onto the side of my face. I decided on the size of the "nose board" by finding how big I could make it without bumping it while laying on my side; then I stuffed whatever I could on it and dumped the rest on the second "forehead board." The multiple loops of elastic (with elastic on the ends) do a pretty good job of holding everything in place all night long.
+
+I have no doubts that someone can come up with a better design than this, but at least it works.
+
 ## Prerequisites
 To build this project, you'll need the following:
 * An AVR programmer
@@ -15,6 +20,8 @@ To build this project, you'll need the following:
 
 ## Components
 These are all the components which go into the mask itself. I've listed Digikey part numbers for almost everything. Some of the parts have been obsoleted, but I assume that replacement parts are functionally identical.
+
+### The mask
 * 2x 10k Ohm 0805 resistors (RMCF0805JT10K0CT-ND)
 * 2x 24k Ohm 0805 resistors (1276-5561-1-ND)
 * 3x 220 Ohm 0805 resistors (RMCF0805JT220RCT-ND)
@@ -29,9 +36,15 @@ These are all the components which go into the mask itself. I've listed Digikey 
 * 1x DIP ATMega328 (ATMEGA328P-AU)
 * 1x 0805 10uH inductor
 * 2x 0805 100nF capacitors 
-* 2x pushbuttons (450-1650-ND)
+* 2x pushbuttons (450-1140-ND)
 * 1x 32.768k crystal (possibly 300-8761-ND, not sure)
 * 1x right-angle female connector (S5444-ND)
+* wire
+
+### The communications header
+* spare protoboard
+* 20x .1" pins (8x, 6x, 3x, 3x)
+* wire
 
 ## Physical build
 1. Etch both circuit boards using the Eagle files (NB: I made these for home etching, so they have large tolerances and don't have the extra layers for professional fabbers to do solder masks and drilling)
