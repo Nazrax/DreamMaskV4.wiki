@@ -10,7 +10,7 @@ I have no doubts that someone can come up with a better design than this, but at
 
 ## Prerequisites
 To build this project, you'll need the following:
-* An AVR programmer
+* An AVR programmer (I use the [ISP500](https://www.olimex.com/Products/AVR/Programmers/AVR-ISP500/), but I assume the newer, cheaper ones would work fine)
 * An FTDI USB-Serial interface
 * The ability to cut, etch, and drill circuit boards (laser printer masks are sufficient)
 * The ability to do simple surface-mount soldering (SOICs and 0804s)
@@ -22,35 +22,35 @@ To build this project, you'll need the following:
 These are all the components which go into the mask itself. I've listed Digikey part numbers for almost everything. Some of the parts have been obsoleted, but I assume that replacement parts are functionally identical.
 
 ### The mask
-* 2x 10k Ohm 0805 resistors (RMCF0805JT10K0CT-ND)
-* 2x 24k Ohm 0805 resistors (1276-5561-1-ND)
-* 3x 220 Ohm 0805 resistors (RMCF0805JT220RCT-ND)
-* 2x 47 Ohm 0805 resistors (RMCF0805JT47R0CT-ND)
-* 1x SMD battery holder (BA2032SM-ND)
-* 1x 0805 PTC (507-1518-1-ND)
-* 2x PTH red LEDs (Radio Shack)
-* 1x SMD red led (475-1278-1-ND)
-* 2x PTH IR sensors (751-1034-5-ND)
-* 1x SOIC 8mbit flash chip (W25Q80BVSSIG-ND)
-* 1x 2x14 dip holder (optional) (3M5480-ND)
 * 1x DIP ATMega328 (ATMEGA328P-AU)
+* 1x SOIC 8mbit flash chip (W25Q80BVSSIG-ND)
+* 1x 0805 PTC (507-1518-1-ND)
+* 2x PTH IR sensors (751-1034-5-ND)
+* 1x SMD red led (475-1278-1-ND)
+* 2x PTH red LEDs (Radio Shack)
 * 1x 0805 10uH inductor
 * 2x 0805 100nF capacitors 
-* 2x pushbuttons (450-1140-ND)
 * 1x 32.768k crystal (possibly 300-8761-ND, not sure)
+* 2x 47 Ohm 0805 resistors (RMCF0805JT47R0CT-ND)
+* 3x 220 Ohm 0805 resistors (RMCF0805JT220RCT-ND)
+* 2x 10k Ohm 0805 resistors (RMCF0805JT10K0CT-ND)
+* 2x 24k Ohm 0805 resistors (1276-5561-1-ND)
+* 1x SMD battery holder (BA2032SM-ND)
+* 1x 2x14 dip holder (optional) (3M5480-ND)
+* 2x pushbuttons (450-1140-ND)
 * 1x right-angle female connector (S5444-ND)
 * wire
 
 ### The communications header
 * spare protoboard
-* 20x .1" pins (8x, 6x, 3x, 3x)
+* .1" pins (I needed 8x, 6x, 3x, 3x, but yours might vary depending on your FTDI adapter and programmer)
 * wire
 
 ## Physical build
 1. Etch both circuit boards using the Eagle files (NB: I made these for home etching, so they have large tolerances and don't have the extra layers for professional fabbers to do solder masks and drilling)
 2. Using the Eagle files as a guide, solder on all the components
 3. Using the air wires as a guide, connect the two boards together
-4. Create a communications adapter to map the pins from the AVR programmer and the FTDI adapter onto the pins on the board (TODO: create a schematic)
+4. Create a communications adapter to map the pins from the AVR programmer and the FTDI adapter onto the pins on the board (this will vary depending on FTDI and programmer))
 5. Run "make fuses" (this only has to be done once per AVR chip)
 6. Run "make program" to build and upload the program
 7. Make a fabric mask (TODO: upload pictures of what I made)
