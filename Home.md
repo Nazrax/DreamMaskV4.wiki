@@ -79,3 +79,6 @@ byte 10, 14, etc: Same as 8, for right
 byte 11, 15, etc: Same as 9, for right
 
 I use the scripts in the "data" folder to interpret the data. "parse_raw.pl" reads in the binary blob and dumps out a text file containing the data in a format which gnuplot can use, while plot.sh calls gnuplot with the appropriate actions.
+
+## Legal stuff
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
